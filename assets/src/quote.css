@@ -1,0 +1,1633 @@
+/*
+ * CAD Quote: customer quote page.
+ *
+ * By default the page takes its font and text colour from the site's theme and derives every border,
+ * surface and muted tone from that text colour, so it sits naturally on light and dark themes alike.
+ * Shops restyle it through the classes on the root element (set from the Appearance settings) and can
+ * override any of the custom properties below from their own CSS.
+ *
+ * --tdpq-accent and --tdpq-on-accent are set inline from the shop's chosen accent colour.
+ */
+.tdpq {
+  --tdpq-radius: 14px;
+  --tdpq-radius-small: 9px;
+  --tdpq-gap: 28px;
+  --tdpq-space: 22px;
+  --tdpq-line: color-mix(in srgb, currentColor 14%, transparent);
+  --tdpq-line-strong: color-mix(in srgb, currentColor 30%, transparent);
+  --tdpq-surface: color-mix(in srgb, currentColor 4%, transparent);
+  --tdpq-surface-strong: color-mix(in srgb, currentColor 8%, transparent);
+  --tdpq-muted: color-mix(in srgb, currentColor 64%, transparent);
+  --tdpq-accent-soft: color-mix(in srgb, var(--tdpq-accent) 13%, transparent);
+  --tdpq-ok: #1f9d55;
+  --tdpq-danger: #d64545;
+  --tdpq-caution: #b26a00;
+  /* The colour behind the page. The script measures it from the theme; schemes below set their own. */
+  --tdpq-page: #ffffff;
+  container-type: inline-size;
+  font-size: 16px;
+  line-height: 1.5;
+  text-align: left;
+}
+
+/* Appearance: colour scheme. "auto" follows the theme; the others bring their own colours. */
+.tdpq-scheme-light,
+.tdpq-scheme-dark {
+  padding: clamp(16px, 3cqi, 32px);
+  border-radius: var(--tdpq-radius);
+}
+
+.tdpq-scheme-light {
+  --tdpq-page: #ffffff;
+  background: var(--tdpq-page);
+  color: #14171c;
+}
+
+.tdpq-scheme-dark {
+  --tdpq-page: #15171b;
+  background: var(--tdpq-page);
+  color: #eceef1;
+  --tdpq-ok: #4ccb86;
+  --tdpq-danger: #ff7b7b;
+  --tdpq-caution: #f0b454;
+}
+
+/* Appearance: corners. */
+.tdpq-corners-sharp {
+  --tdpq-radius: 0px;
+  --tdpq-radius-small: 0px;
+}
+
+.tdpq-corners-round {
+  --tdpq-radius: 22px;
+  --tdpq-radius-small: 999px;
+}
+
+/* Appearance: density. */
+.tdpq-density-compact {
+  --tdpq-gap: 20px;
+  --tdpq-space: 15px;
+  font-size: 15px;
+}
+
+.tdpq *,
+.tdpq *::before,
+.tdpq *::after {
+  box-sizing: border-box;
+}
+
+.tdpq [hidden] {
+  display: none !important;
+}
+
+.tdpq p,
+.tdpq h2,
+.tdpq h3,
+.tdpq dl,
+.tdpq dt,
+.tdpq dd {
+  margin: 0;
+  padding: 0;
+}
+
+/* Themes give headings their own colour and typeface. Ours must follow the page's scheme instead. */
+.tdpq h2,
+.tdpq h3 {
+  color: inherit;
+  font-family: inherit;
+}
+
+.tdpq-muted {
+  color: var(--tdpq-muted);
+}
+
+.tdpq-icon {
+  display: inline-flex;
+  flex: none;
+  width: 1.15em;
+  height: 1.15em;
+}
+
+.tdpq-icon svg {
+  width: 100%;
+  height: 100%;
+}
+
+.tdpq-header {
+  margin-bottom: var(--tdpq-gap);
+}
+
+.tdpq-heading {
+  font-size: clamp(24px, 4cqi, 34px);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+}
+
+.tdpq-header .tdpq-muted {
+  max-width: 60ch;
+  margin-top: 8px;
+}
+
+/* Buttons */
+.tdpq button {
+  margin: 0;
+  font: inherit;
+  color: inherit;
+  letter-spacing: inherit;
+  text-transform: none;
+  cursor: pointer;
+}
+
+.tdpq button:focus-visible,
+.tdpq input:focus-visible,
+.tdpq summary:focus-visible {
+  outline: 2px solid var(--tdpq-accent);
+  outline-offset: 2px;
+}
+
+.tdpq-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 11px 20px;
+  border: 1px solid var(--tdpq-line-strong);
+  border-radius: var(--tdpq-radius-small);
+  background: transparent;
+  font-weight: 600;
+  line-height: 1.2;
+  transition: background-color 140ms, border-color 140ms, transform 140ms;
+}
+
+.tdpq-button:hover:not(:disabled) {
+  background: var(--tdpq-surface-strong);
+}
+
+.tdpq-button:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+/* Named twice over, so its colours outrank the "inherit" every button is given above. Without that the label takes
+   the page's dark text colour on the accent, which is too little contrast to read comfortably. */
+.tdpq .tdpq-primary {
+  border-color: var(--tdpq-accent);
+  background: var(--tdpq-accent);
+  color: var(--tdpq-on-accent);
+}
+
+.tdpq-primary:hover:not(:disabled) {
+  border-color: color-mix(in srgb, var(--tdpq-accent) 86%, black);
+  background: color-mix(in srgb, var(--tdpq-accent) 86%, black);
+}
+
+.tdpq-button-outline .tdpq-primary {
+  background: transparent;
+  color: var(--tdpq-accent);
+  box-shadow: inset 0 0 0 1px var(--tdpq-accent);
+}
+
+.tdpq-button-outline .tdpq-primary:hover:not(:disabled) {
+  background: var(--tdpq-accent-soft);
+}
+
+.tdpq-button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.tdpq-quiet {
+  border-color: transparent;
+  color: var(--tdpq-muted);
+  font-weight: 500;
+}
+
+/* Upload */
+.tdpq-drop {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: clamp(40px, 9cqi, 88px) 24px;
+  border: 2px dashed var(--tdpq-line-strong);
+  border-radius: var(--tdpq-radius);
+  background: var(--tdpq-surface);
+  text-align: center;
+  transition: border-color 140ms, background-color 140ms;
+}
+
+.tdpq-drop-mark {
+  display: grid;
+  width: 64px;
+  height: 64px;
+  margin-bottom: 6px;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--tdpq-accent-soft);
+  color: var(--tdpq-accent);
+  font-size: 26px;
+}
+
+.tdpq-drop-title {
+  font-size: clamp(20px, 3.2cqi, 26px);
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.tdpq-drop .tdpq-button {
+  margin-top: 10px;
+}
+
+.tdpq-types {
+  display: flex;
+  gap: 6px;
+  margin-top: 6px !important;
+}
+
+.tdpq-types span {
+  padding: 2px 9px;
+  border: 1px solid var(--tdpq-line);
+  border-radius: 999px;
+  color: var(--tdpq-muted);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+
+.tdpq-dragging.tdpq-drop,
+.tdpq-dragging .tdpq-preview {
+  border-color: var(--tdpq-accent);
+  background: var(--tdpq-accent-soft);
+}
+
+.tdpq-error {
+  color: var(--tdpq-danger);
+}
+
+.tdpq-error:empty {
+  display: none;
+}
+
+/* Layout */
+.tdpq-workspace {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  gap: var(--tdpq-gap);
+  align-items: start;
+}
+
+.tdpq-layout-preview-right .tdpq-preview-column {
+  order: 2;
+}
+
+.tdpq-preview-column {
+  position: sticky;
+  top: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.tdpq-preview-column > * {
+  flex: none;
+}
+
+/*
+ * The column stays in sight while the options beside it are scrolled, so it must never be taller than the screen.
+ * With a long list of parts under the preview, the list takes what room is left and scrolls inside it.
+ */
+.tdpq-preview-column:has(> .tdpq-parts) {
+  max-height: calc(100vh - 48px);
+}
+
+.tdpq-preview-column > .tdpq-parts {
+  flex: 0 1 auto;
+}
+
+/* Beside a list the preview is drawn less tall, which on most screens leaves room for four or five parts under it. */
+.tdpq-preview-column:has(.tdpq-parts-list:not([hidden])) .tdpq-canvas {
+  aspect-ratio: 16 / 9;
+}
+
+/* Two rows at the least, however short the screen. */
+.tdpq-preview-column .tdpq-parts-list {
+  min-height: 106px;
+}
+
+.tdpq-config-column {
+  display: flex;
+  flex-direction: column;
+  gap: var(--tdpq-gap);
+}
+
+/* Preview */
+.tdpq-preview {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--tdpq-line);
+  border-radius: var(--tdpq-radius);
+  /* A touch lighter or darker than the page, so parts in black or white stand out on any theme. */
+  background: var(--tdpq-surface-strong);
+  transition: border-color 140ms, background-color 140ms;
+}
+
+.tdpq-canvas {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  cursor: grab;
+}
+
+.tdpq-canvas:active {
+  cursor: grabbing;
+}
+
+/* Out of flow, so the canvas's own pixel size never stretches the box it is measured from. */
+.tdpq-canvas canvas {
+  position: absolute;
+  inset: 0;
+}
+
+.tdpq-nopreview {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 24px;
+  color: var(--tdpq-muted);
+  text-align: center;
+  cursor: default;
+}
+
+.tdpq-nopreview .tdpq-icon {
+  font-size: 34px;
+}
+
+.tdpq-overlay {
+  position: absolute;
+  right: 12px;
+  left: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  pointer-events: none;
+}
+
+.tdpq-overlay-top {
+  top: 12px;
+}
+
+.tdpq-overlay-bottom {
+  bottom: 12px;
+}
+
+.tdpq-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  padding: 5px 11px;
+  border: 1px solid var(--tdpq-line);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--tdpq-page) 80%, transparent);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.3;
+  backdrop-filter: blur(6px);
+  pointer-events: auto;
+}
+
+.tdpq-file {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.tdpq-chip-button {
+  flex: none;
+  padding: 7px;
+  font-size: 15px;
+}
+
+.tdpq-chip-button:hover {
+  border-color: var(--tdpq-line-strong);
+}
+
+.tdpq-chip-ok {
+  color: var(--tdpq-ok);
+}
+
+.tdpq-chip-bad {
+  color: var(--tdpq-danger);
+}
+
+.tdpq-hint-chip {
+  color: var(--tdpq-muted);
+  pointer-events: none;
+}
+
+.tdpq-stats {
+  display: grid;
+  /* One column for each figure the shop shows, however many that is. The size, the longest, takes two. */
+  grid-auto-columns: minmax(0, 1fr);
+  grid-auto-flow: column;
+  border: 1px solid var(--tdpq-line);
+  border-radius: var(--tdpq-radius);
+}
+
+.tdpq-stat-size {
+  grid-column: span 2;
+}
+
+.tdpq-stat {
+  padding: 12px 14px;
+}
+
+/* Under the model: how its size was read, and anything wrong with it. */
+.tdpq-model-notes {
+  display: grid;
+  gap: 8px;
+}
+
+.tdpq-units {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 12px;
+  margin: 0 !important;
+  color: var(--tdpq-muted);
+  font-size: 14px;
+}
+
+/* The words, and not the mark beside a warning, which is a span too and would take half the line. */
+.tdpq-units span:not(.tdpq-icon) {
+  flex: 1 1 14em;
+  min-width: 0;
+}
+
+.tdpq-units-check {
+  padding: 10px 12px !important;
+  border: 1px solid var(--tdpq-line-strong);
+  border-radius: var(--tdpq-radius-small);
+  color: inherit;
+}
+
+/* A warning keeps its mark beside its words, however narrow the screen. */
+.tdpq-units:has(svg) {
+  flex-wrap: nowrap;
+  align-items: flex-start;
+}
+
+.tdpq-units svg {
+  flex: none;
+  margin-top: 3px;
+}
+
+.tdpq-link {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--tdpq-accent);
+  font: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.tdpq-stat + .tdpq-stat {
+  border-left: 1px solid var(--tdpq-line);
+}
+
+.tdpq-stat dt {
+  color: var(--tdpq-muted);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.tdpq-stat dd {
+  margin-top: 2px;
+  font-size: 15px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+/*
+ * The parts of a quote, under the preview: a row for each, and under the rows the ways to add files. See partsList.
+ * A quote of one part shows only those buttons.
+ */
+.tdpq-parts {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-height: 0;
+}
+
+.tdpq-parts > * {
+  flex: none;
+}
+
+.tdpq-parts .tdpq-label {
+  margin-bottom: 0 !important;
+}
+
+/* Named twice over, to outrank what themes give every list. */
+.tdpq .tdpq-parts-list {
+  position: relative;
+  display: flex;
+  flex: 0 1 auto;
+  flex-direction: column;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  border: 1px solid var(--tdpq-line);
+  border-radius: var(--tdpq-radius);
+  list-style: none;
+}
+
+.tdpq .tdpq-part {
+  display: flex;
+  flex: none;
+  align-items: stretch;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tdpq-part + .tdpq-part {
+  border-top: 1px solid var(--tdpq-line);
+}
+
+.tdpq-part-selected {
+  background: var(--tdpq-accent-soft);
+  box-shadow: inset 3px 0 0 var(--tdpq-accent);
+}
+
+.tdpq-part-pick {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  padding: 7px 4px 7px 14px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  line-height: 1.3;
+  text-align: left;
+}
+
+.tdpq button.tdpq-part-pick:hover,
+.tdpq-part-remove:hover {
+  background: var(--tdpq-surface-strong);
+}
+
+/* Inside the row, where the list's own edge would cut off a ring drawn around it. */
+.tdpq .tdpq-part button:focus-visible {
+  outline-offset: -2px;
+}
+
+/*
+ * A button here keeps the keyboard's place after it is pressed, where the rest of the form draws its buttons afresh.
+ * Some themes ring whatever has that place, however it was pressed. The ring is for someone using the keyboard.
+ */
+.tdpq .tdpq-parts button:focus:not(:focus-visible) {
+  outline: none;
+}
+
+.tdpq-part-picture {
+  display: grid;
+  flex: none;
+  width: 48px;
+  height: 36px;
+  place-items: center;
+  overflow: hidden;
+  border-radius: min(var(--tdpq-radius-small), 6px);
+  background: var(--tdpq-surface-strong);
+  color: var(--tdpq-muted);
+  font-size: 20px;
+}
+
+/* A picture is made on a light ground, whatever the page's colours. A drawing wider or taller than its box is shown whole on the same ground. */
+.tdpq-part-picture:has(img) {
+  background: #ffffff;
+}
+
+.tdpq-part-picture img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.tdpq-part-text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+}
+
+.tdpq-part-name {
+  overflow: hidden;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.tdpq-part-note {
+  overflow: hidden;
+  color: var(--tdpq-muted);
+  font-size: 13px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Why a part cannot be made is worth two lines. The price panel says it in full once the part is picked. */
+.tdpq-part-note.tdpq-error {
+  display: flex;
+  align-items: flex-start;
+  gap: 5px;
+  color: var(--tdpq-danger);
+  white-space: normal;
+}
+
+.tdpq-part-note.tdpq-error span:last-child {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.tdpq-part-note .tdpq-icon {
+  margin-top: 1px;
+}
+
+/* Something to check before ordering, said in the row so it is seen without picking the part. */
+.tdpq-part-caution {
+  display: flex;
+  align-items: flex-start;
+  gap: 5px;
+  color: var(--tdpq-caution);
+}
+
+.tdpq-part-caution span:last-child {
+  overflow: hidden;
+  min-width: 0;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.tdpq-part-done {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--tdpq-ok);
+}
+
+.tdpq-part-figures {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  align-items: flex-end;
+  font-variant-numeric: tabular-nums;
+}
+
+.tdpq-part-figures span {
+  color: var(--tdpq-muted);
+  font-size: 13px;
+}
+
+.tdpq-part-figures .tdpq-part-done {
+  color: var(--tdpq-ok);
+}
+
+.tdpq-part-remove {
+  display: grid;
+  flex: none;
+  width: 40px;
+  place-items: center;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--tdpq-muted);
+}
+
+.tdpq .tdpq-part-remove:hover {
+  color: var(--tdpq-danger);
+}
+
+.tdpq-parts-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0 8px;
+}
+
+/* For a screen reader to read out and nobody to see. */
+.tdpq-said {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px !important;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Where pictures of the parts that are not on show are drawn, out of sight. See createStudio. */
+.tdpq-studio {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.tdpq-studio > div {
+  position: relative;
+  width: 480px;
+  height: 360px;
+}
+
+/* Options */
+.tdpq-options {
+  display: flex;
+  flex-direction: column;
+  gap: var(--tdpq-space);
+}
+
+.tdpq-label {
+  margin-bottom: 10px !important;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.tdpq-label-value {
+  margin-left: 8px;
+  color: var(--tdpq-muted);
+  font-weight: 500;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.tdpq-hint {
+  margin-top: 10px !important;
+  color: var(--tdpq-muted);
+  font-size: 14px;
+}
+
+/* The heading over one group of machines, where a shop sorts its machines into groups. */
+.tdpq-group-name {
+  margin: 12px 0 6px !important;
+  color: var(--tdpq-muted);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.tdpq-group-name:first-of-type {
+  margin-top: 0 !important;
+}
+
+.tdpq-tiles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.tdpq-tiles-even .tdpq-tile {
+  flex: 1 1 0;
+  min-width: max-content;
+}
+
+.tdpq-tile {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1px;
+  min-width: 68px;
+  padding: 10px 16px;
+  border: 1px solid var(--tdpq-line-strong);
+  border-radius: var(--tdpq-radius-small);
+  background: transparent;
+  line-height: 1.25;
+  text-align: left;
+  transition: background-color 140ms, border-color 140ms, box-shadow 140ms;
+}
+
+.tdpq-corners-round .tdpq-tile {
+  border-radius: 16px;
+}
+
+.tdpq-tile:hover {
+  background: var(--tdpq-surface-strong);
+}
+
+.tdpq-tile[aria-pressed='true'] {
+  border-color: var(--tdpq-accent);
+  background: var(--tdpq-accent-soft);
+  box-shadow: inset 0 0 0 1px var(--tdpq-accent);
+}
+
+.tdpq-tile-title {
+  font-weight: 600;
+}
+
+.tdpq-tile-detail {
+  color: var(--tdpq-muted);
+  font-size: 13px;
+}
+
+/* Turnarounds sit in columns of one width, so a fourth that does not fit the row lines up under the first. */
+.tdpq-turnarounds {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+}
+
+/* What a choice does to the price, beside its name */
+.tdpq-tile-change {
+  margin-left: 6px;
+  color: var(--tdpq-muted);
+  font-weight: 400;
+}
+
+.tdpq-swatches {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.tdpq-swatch {
+  position: relative;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: 1px solid var(--tdpq-line-strong);
+  border-radius: 50%;
+  background: var(--swatch);
+  transition: transform 140ms;
+}
+
+.tdpq-corners-sharp .tdpq-swatch {
+  border-radius: 0;
+}
+
+.tdpq-swatch:hover:not(:disabled) {
+  transform: scale(1.08);
+}
+
+.tdpq-swatch[aria-pressed='true'] {
+  outline: 2px solid var(--tdpq-accent);
+  outline-offset: 3px;
+}
+
+/* A diagonal strike marks colours that are out of stock without hiding what they look like. */
+.tdpq-swatch:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.tdpq-swatch:disabled::after {
+  position: absolute;
+  inset: 50% -4px auto;
+  height: 2px;
+  background: currentColor;
+  content: '';
+  transform: rotate(-45deg);
+}
+
+.tdpq-quantity {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.tdpq-stepper {
+  display: inline-flex;
+  margin-right: 6px;
+  border: 1px solid var(--tdpq-line-strong);
+  border-radius: var(--tdpq-radius-small);
+  overflow: hidden;
+}
+
+.tdpq-stepper button {
+  width: 42px;
+  height: 42px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  font-size: 20px;
+  line-height: 1;
+}
+
+.tdpq-stepper button:hover:not(:disabled) {
+  background: var(--tdpq-surface-strong);
+}
+
+.tdpq-stepper button:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.tdpq-stepper input {
+  width: 62px;
+  height: 42px;
+  padding: 0;
+  border: 0;
+  border-inline: 1px solid var(--tdpq-line);
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  color: inherit;
+  font: inherit;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+  appearance: textfield;
+  -moz-appearance: textfield;
+}
+
+.tdpq-stepper input::-webkit-inner-spin-button,
+.tdpq-stepper input::-webkit-outer-spin-button {
+  margin: 0;
+  -webkit-appearance: none;
+}
+
+.tdpq-tier {
+  padding: 6px 12px;
+  border: 1px dashed var(--tdpq-line-strong);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--tdpq-muted);
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.tdpq-tier:hover {
+  color: inherit;
+}
+
+.tdpq-tier[aria-pressed='true'] {
+  border-style: solid;
+  border-color: var(--tdpq-ok);
+  color: var(--tdpq-ok);
+}
+
+/* Price summary */
+.tdpq-summary {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: var(--tdpq-space);
+  border: 1px solid var(--tdpq-line);
+  border-radius: var(--tdpq-radius);
+  background: var(--tdpq-surface);
+}
+
+.tdpq-total {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 44px;
+}
+
+.tdpq-total-label {
+  display: flex;
+  flex-direction: column;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.tdpq-total-label .tdpq-muted {
+  font-size: 14px;
+  font-weight: 400;
+}
+
+.tdpq-price {
+  font-size: clamp(30px, 5cqi, 40px);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+
+/* A figure that is only a guess is quieter than the real one that replaces it. */
+.tdpq-guess {
+  color: color-mix(in srgb, currentColor 62%, transparent);
+}
+
+.tdpq-confirming {
+  animation: tdpq-pulse 1.2s ease-in-out infinite;
+}
+
+.tdpq-breakdown {
+  border-top: 1px solid var(--tdpq-line);
+  padding-top: 12px;
+  font-size: 14px;
+}
+
+.tdpq-breakdown summary {
+  color: var(--tdpq-muted);
+  cursor: pointer;
+}
+
+.tdpq-breakdown summary:hover {
+  color: inherit;
+}
+
+.tdpq-breakdown[open] summary {
+  margin-bottom: 8px;
+}
+
+.tdpq-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 3px 0;
+  color: var(--tdpq-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.tdpq-saving {
+  color: var(--tdpq-ok);
+}
+
+.tdpq-cta {
+  width: 100%;
+  padding: 15px 20px;
+  font-size: 17px;
+}
+
+/* The selected part's own price, over the total of a quote that holds other parts too. See pricePanel. */
+.tdpq-part-price {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.tdpq-part-price .tdpq-total-label {
+  min-width: 0;
+}
+
+.tdpq-part-price-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.tdpq-part-price strong {
+  flex: none;
+  font-size: 20px;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.3;
+}
+
+.tdpq-part-price .tdpq-skeleton {
+  flex: none;
+  width: 72px;
+  height: 22px;
+}
+
+/* A line parts the selected part's lines from the total of them all. */
+.tdpq-part-price ~ .tdpq-total {
+  padding-top: 14px;
+  border-top: 1px solid var(--tdpq-line);
+}
+
+.tdpq-summary > .tdpq-left-out,
+.tdpq-summary > .tdpq-asking-about {
+  margin-top: 0 !important;
+}
+
+.tdpq-left-out:empty,
+.tdpq-asking-about:empty {
+  display: none;
+}
+
+/* What is already in the cart, while the panel is still about a part that is not. */
+.tdpq-in-cart {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4px 12px;
+  font-size: 14px;
+}
+
+.tdpq-in-cart a {
+  color: var(--tdpq-accent);
+}
+
+/* Once a part is in the cart. It is kept as tall as the price panel it replaces (see addedToCart in ui.js), with its lines together in the middle. */
+.tdpq-added {
+  display: grid;
+  align-content: center;
+  gap: 12px;
+  min-height: var(--tdpq-kept-height, 0);
+}
+
+/* Only a narrow screen has the bar: see the end of this file. */
+.tdpq-bar {
+  display: none;
+}
+
+.tdpq-added-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--tdpq-ok);
+  font-weight: 600;
+}
+
+/* Being emailed the price on show, under "Add to cart". See emailQuote. */
+.tdpq-email-quote {
+  display: grid;
+}
+
+.tdpq-email-quote-form {
+  display: grid;
+  gap: 12px;
+  padding: 14px;
+  border: 1px solid var(--tdpq-line);
+  border-radius: var(--tdpq-radius);
+}
+
+.tdpq-email-quote-form p {
+  margin: 0;
+}
+
+.tdpq-email-quote-form .tdpq-error:empty {
+  display: none;
+}
+
+.tdpq-email-quote-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+/* Side by side where there is room, and each the full width where there is not. */
+.tdpq-email-quote-actions .tdpq-button {
+  flex: 1 1 auto;
+}
+
+.tdpq-email-quote-sent {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin: 0;
+  color: var(--tdpq-ok);
+  font-weight: 600;
+}
+
+.tdpq-email-quote-sent .tdpq-icon {
+  margin-top: 3px;
+}
+
+/* A saved quote, opened from the link in its email. See savedQuote. */
+.tdpq-saved-picture img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.tdpq-saved-details {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  gap: 8px 20px;
+  margin: 0;
+}
+
+.tdpq-saved-details dt {
+  color: var(--tdpq-muted);
+}
+
+.tdpq-saved-details dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.tdpq-saved-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.tdpq-saved-gone .tdpq-price {
+  color: var(--tdpq-muted);
+  text-decoration: line-through;
+}
+
+/* The way to the cart is a link dressed as a button, so the theme's link styles are kept off it. */
+.tdpq a.tdpq-button,
+.tdpq a.tdpq-button:hover {
+  text-decoration: none;
+}
+
+.tdpq-note {
+  color: var(--tdpq-muted);
+  font-size: 14px;
+  text-align: center;
+}
+
+.tdpq-problem {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.tdpq-problem .tdpq-icon {
+  margin-top: 3px;
+}
+
+/* Placeholders shown while the slicer is working. */
+.tdpq-skeleton {
+  display: inline-block;
+  width: 62px;
+  height: 0.95em;
+  border-radius: 6px;
+  background: var(--tdpq-surface-strong);
+  vertical-align: middle;
+  animation: tdpq-pulse 1.2s ease-in-out infinite;
+}
+
+.tdpq-skeleton-price {
+  width: 120px;
+  height: 36px;
+}
+
+@keyframes tdpq-pulse {
+  50% {
+    opacity: 0.4;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tdpq *,
+  .tdpq *::before {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* Tabs for choosing between the services a shop offers. */
+.tdpq-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: var(--tdpq-space);
+  padding: 5px;
+  border: 1px solid var(--tdpq-line);
+  border-radius: var(--tdpq-radius);
+  background: var(--tdpq-surface);
+}
+
+.tdpq .tdpq-tab {
+  flex: 1 1 auto;
+  padding: 10px 16px;
+  border: 0;
+  border-radius: var(--tdpq-radius-small);
+  background: transparent;
+  color: var(--tdpq-muted);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 140ms, color 140ms;
+}
+
+.tdpq .tdpq-tab:hover {
+  color: inherit;
+}
+
+.tdpq .tdpq-tab[aria-selected="true"] {
+  background: var(--tdpq-accent);
+  color: var(--tdpq-on-accent);
+}
+
+/* Text fields, for sizes, notes and contact details. */
+.tdpq .tdpq-input {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 42px;
+  padding: 9px 12px;
+  border: 1px solid var(--tdpq-line-strong);
+  border-radius: var(--tdpq-radius-small);
+  background: transparent;
+  box-shadow: none;
+  color: inherit;
+  font: inherit;
+}
+
+.tdpq .tdpq-input:focus-visible {
+  border-color: var(--tdpq-accent);
+  outline: 2px solid var(--tdpq-accent-soft);
+}
+
+.tdpq select.tdpq-input option {
+  color: initial;
+}
+
+.tdpq-request {
+  display: grid;
+  gap: 14px;
+}
+
+.tdpq-field {
+  display: grid;
+  gap: 6px;
+}
+
+.tdpq-field-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 14px;
+}
+
+/* Kept out of sight and out of reach of the keyboard; see the request form. */
+.tdpq-trap {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+
+.tdpq-sent {
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+  padding: clamp(28px, 6cqi, 56px) 20px;
+  border: 1px solid var(--tdpq-line);
+  border-radius: var(--tdpq-radius);
+  text-align: center;
+}
+
+.tdpq-sent p {
+  margin: 0;
+}
+
+/* Size and volume alone, where there is no weight or print time to show beside them. */
+.tdpq-stats-pair {
+  grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
+}
+
+/* Narrow containers: one column, with the price and button kept in reach at the bottom of the screen. */
+@container (max-width: 760px) {
+  /* A column of blocks and not a grid: something that sticks can only travel inside its own grid cell, and the bar below has the whole form to travel. */
+  .tdpq-workspace {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .tdpq-preview-column,
+  .tdpq-layout-preview-right .tdpq-preview-column {
+    position: static;
+    order: 0;
+  }
+
+  .tdpq-stats {
+    grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+    grid-auto-flow: row;
+  }
+
+  .tdpq-stat-size {
+    grid-column: auto;
+  }
+
+  /* A figure left on its own on the last row takes the whole of it. */
+  .tdpq-stat:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+
+  .tdpq-stat:nth-child(3) {
+    border-left: 0;
+  }
+
+  .tdpq-stat:nth-child(n + 3) {
+    border-top: 1px solid var(--tdpq-line);
+  }
+
+  .tdpq-hint-chip {
+    display: none;
+  }
+
+  .tdpq-preview-column:has(> .tdpq-parts) {
+    max-height: none;
+  }
+
+  .tdpq-preview-column:has(.tdpq-parts-list:not([hidden])) .tdpq-canvas {
+    aspect-ratio: 4 / 3;
+  }
+
+  /*
+   * The parts are a strip of cards to swipe through, so that twenty of them push the options no further down
+   * the page than two do. A card has the part's picture and name, and under the name its price, or else what
+   * the row on a wide screen says there.
+   */
+  .tdpq .tdpq-parts-list {
+    flex-direction: row;
+    gap: 8px;
+    min-height: 0;
+    overflow: auto hidden;
+    border: 0;
+    border-radius: 0;
+    scroll-snap-type: x proximity;
+    scrollbar-width: none;
+  }
+
+  .tdpq .tdpq-part {
+    width: min(76%, 260px);
+    overflow: hidden;
+    border: 1px solid var(--tdpq-line);
+    border-radius: min(var(--tdpq-radius-small), 12px);
+    scroll-snap-align: start;
+  }
+
+  .tdpq-part-selected {
+    border-color: var(--tdpq-accent);
+    box-shadow: inset 0 0 0 1px var(--tdpq-accent);
+  }
+
+  .tdpq-part-pick {
+    display: grid;
+    grid-template-columns: 44px minmax(0, 1fr);
+    gap: 1px 10px;
+    padding: 8px 0 8px 10px;
+  }
+
+  .tdpq-part-picture {
+    grid-row: span 2;
+    width: 44px;
+    height: 33px;
+  }
+
+  .tdpq-part-text {
+    display: contents;
+  }
+
+  .tdpq-part-name {
+    align-self: end;
+  }
+
+  .tdpq-part-note,
+  .tdpq-part-figures {
+    grid-column: 2;
+    align-self: start;
+  }
+
+  /* The choices give way to the price on a card. What needs checking does not: it may be the reason not to order yet. */
+  .tdpq-part-pick:has(.tdpq-part-figures) .tdpq-part-note:not(.tdpq-part-caution) {
+    display: none;
+  }
+
+  .tdpq-part-figures {
+    flex-direction: row;
+    align-items: baseline;
+    gap: 8px;
+    font-size: 14px;
+  }
+
+  .tdpq-part-remove {
+    width: 36px;
+  }
+
+  /*
+   * The total and the main button stay in reach in a bar at the bottom of the screen (see priceBar in ui.js),
+   * and the rest of the price panel, the breakdown and the notes, stays in the flow of the page above it.
+   * The bar keeps its own place at the end of the form, so nothing is left hidden behind it.
+   */
+  .tdpq-bar {
+    position: sticky;
+    bottom: calc(8px + env(safe-area-inset-bottom, 0px));
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 10px 10px 10px 16px;
+    border: 1px solid var(--tdpq-line);
+    border-radius: var(--tdpq-radius);
+    background: color-mix(in srgb, var(--tdpq-page) 95%, currentColor);
+    box-shadow: 0 6px 24px rgb(0 0 0 / 0.18);
+  }
+
+  /* A form being typed in, and a saved quote, which is all there is on its page, stay where they are in the page. */
+  .tdpq-summary:has(.tdpq-email-quote-form),
+  .tdpq-saved .tdpq-summary {
+    position: static;
+    max-height: none;
+    box-shadow: none;
+  }
+
+  .tdpq-bar:empty {
+    display: none;
+  }
+
+  .tdpq-bar .tdpq-total {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2px;
+    min-width: 0;
+    min-height: 0;
+  }
+
+  .tdpq-bar .tdpq-total-label {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 0 6px;
+    font-size: 13px;
+  }
+
+  .tdpq-bar .tdpq-total-label .tdpq-muted {
+    font-size: 13px;
+  }
+
+  .tdpq-bar .tdpq-price {
+    font-size: 24px;
+  }
+
+  .tdpq-bar .tdpq-skeleton-price {
+    width: 90px;
+    height: 24px;
+  }
+
+  .tdpq-bar .tdpq-added-title {
+    min-width: 0;
+    font-size: 15px;
+    line-height: 1.3;
+  }
+
+  .tdpq-bar .tdpq-cta {
+    flex: none;
+    width: auto;
+    padding: 12px 18px;
+    font-size: 16px;
+  }
+
+  /* What the bar is showing is not shown a second time in the panel. Only where there is a bar: a saved quote's page has none. */
+  .tdpq-workspace:has(> .tdpq-bar) .tdpq-summary:has(> .tdpq-total) > .tdpq-total,
+  .tdpq-workspace:has(> .tdpq-bar) .tdpq-summary:has(> .tdpq-total) > .tdpq-cta,
+  .tdpq-workspace:has(> .tdpq-bar) .tdpq-summary .tdpq-added-title,
+  .tdpq-workspace:has(> .tdpq-bar) .tdpq-summary .tdpq-added > .tdpq-cta {
+    display: none;
+  }
+
+  /* The line that parts the breakdown from the total above it has nothing to part here. */
+  .tdpq-workspace:has(> .tdpq-bar) .tdpq-summary:has(> .tdpq-total) > .tdpq-breakdown {
+    border-top: 0;
+    padding-top: 0;
+  }
+
+  /* A panel left with nothing of its own to show, as while a price is worked out, is not drawn as an empty box. */
+  .tdpq-workspace:has(> .tdpq-bar) .tdpq-summary:has(> .tdpq-total):not(:has(> :not(.tdpq-total, .tdpq-cta))) {
+    display: none;
+  }
+
+  /* It took its height from the price panel it replaced, which matters beside a preview and not in a single column. */
+  .tdpq-summary .tdpq-added {
+    min-height: 0;
+  }
+}
+
+/* How uploads are going and why a file was turned away, a line for each. Only a file turned away is an error and drawn as one. See dropzone. */
+.tdpq-upload-lines {
+  margin: 0;
+}
+
+.tdpq-upload-lines:empty {
+  display: none;
+}
+
+.tdpq-upload-lines span {
+  display: block;
+  overflow-wrap: anywhere;
+}
+
+/* The same lines again where the customer is looking once the drop zone is gone: under the buttons that add files, which sit in the middle. */
+.tdpq-upload-note {
+  font-size: 0.875rem;
+  text-align: center;
+}
+
+/* A note for the shop's own staff while a service is hidden from customers. Named twice over, to outrank the reset of every paragraph above. */
+.tdpq .tdpq-testing {
+  margin: 0 0 var(--tdpq-space);
+  padding: 10px 14px;
+  border: 1px dashed var(--tdpq-line-strong);
+  border-radius: var(--tdpq-radius-small);
+  background: var(--tdpq-accent-soft);
+  font-size: 0.9em;
+}

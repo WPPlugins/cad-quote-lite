@@ -1,0 +1,14 @@
+{
+  "name": "cad-quote-lite-assets",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "rm -rf assets/build && esbuild quote=assets/src/lite.js admin=assets/src/admin/lite.js --bundle --splitting --format=esm --minify --target=es2022 --outdir=assets/build --chunk-names=chunks/[name]-[hash] && esbuild assets/src/block/editor.js --bundle --format=iife --minify --target=es2022 --outfile=assets/build/block-editor.js && esbuild assets/src/quote.css --minify --outfile=assets/build/quote.css && esbuild assets/src/admin/admin.css --minify --outfile=assets/build/admin.css && esbuild assets/src/job-cards.css --minify --outfile=assets/build/job-cards.css && esbuild assets/src/job-cards.js --minify --target=es2022 --outfile=assets/build/job-cards.js"
+  },
+  "dependencies": {
+    "three": "0.170.0"
+  },
+  "devDependencies": {
+    "esbuild": "0.24.0"
+  }
+}

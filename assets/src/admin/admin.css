@@ -1,0 +1,1421 @@
+#tdpq-admin {
+  max-width: 1040px;
+}
+
+.tdpq-tab {
+  margin-top: 16px;
+}
+
+/* The tab bar: underlined words on one line, which fold onto a second line in a narrow window and never scroll. */
+.tdpq-tabbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 2px;
+  margin-top: 12px;
+  box-shadow: inset 0 -1px 0 #c3c4c7;
+}
+
+.tdpq-tabbar-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 11px;
+  border-bottom: 2px solid transparent;
+  color: #50575e;
+  font-size: 14px;
+  font-weight: 500;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.tdpq-tabbar-tab:hover {
+  color: #1d2327;
+  border-bottom-color: #c3c4c7;
+}
+
+.tdpq-tabbar-tab:focus-visible {
+  outline: 2px solid #2271b1;
+  outline-offset: -2px;
+  box-shadow: none;
+}
+
+.tdpq-tabbar-current,
+.tdpq-tabbar-current:hover {
+  color: #1d2327;
+  border-bottom-color: #2271b1;
+  font-weight: 600;
+}
+
+/* A service that is off, or set to Live but not on offer, is greyed until it is opened. */
+.tdpq-tabbar-off:not(.tdpq-tabbar-current) {
+  color: #8c8f94;
+}
+
+/* Beside a service only the shop's own staff see. */
+.tdpq-state {
+  padding: 1px 6px;
+  border-radius: 3px;
+  background: #fcf0d5;
+  color: #7a5300;
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+.tdpq-count {
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: #d63638;
+  color: #fff;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.tdpq-notice {
+  margin: 12px 0 0;
+}
+
+/*
+  The message about the last thing done stays in sight under the WordPress toolbar while the page is scrolled,
+  because the button that was pressed is often a long way down it.
+*/
+.tdpq-notice-top {
+  position: sticky;
+  z-index: 50;
+  top: calc(var(--wp-admin--admin-bar--height, 32px) + 8px);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+}
+
+/* Why one item was not saved, just above its Save button. */
+.tdpq-item-body > .tdpq-notice-placed {
+  margin: 12px 0;
+}
+
+/*
+  The bar that says what is unsaved, with the buttons that deal with it beside the words.
+  It floats at the bottom of the window: appearing in the page would push the switch that was just
+  clicked out from under the pointer, and a second click would land on a different switch.
+*/
+.tdpq-unsaved {
+  position: fixed;
+  z-index: 100;
+  right: 24px;
+  bottom: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-width: min(560px, calc(100vw - 48px));
+  margin: 0;
+  padding-bottom: 10px;
+  padding-top: 10px;
+  box-shadow: 0 4px 16px rgb(0 0 0 / 18%);
+}
+
+/* One kind of unsaved work: what it is, then what can be done about it. */
+.tdpq-unsaved-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 12px;
+}
+
+.tdpq-unsaved p {
+  margin: 0;
+}
+
+/* Why the settings were refused when Save was pressed. */
+.tdpq-unsaved .tdpq-unsaved-problem {
+  color: #b32d2e;
+  font-weight: 600;
+}
+
+.tdpq-card {
+  margin: 12px 0;
+  padding: 16px 20px;
+  border: 1px solid #c3c4c7;
+  border-radius: 6px;
+  background: #fff;
+}
+
+.tdpq-card h2 {
+  margin: 0 0 4px;
+  font-size: 15px;
+}
+
+.tdpq-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 12px 20px;
+  margin: 12px 0;
+}
+
+.tdpq-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.tdpq-field-label {
+  font-weight: 600;
+}
+
+.tdpq-row .regular-text {
+  width: 200px;
+}
+
+.tdpq-field select {
+  max-width: 320px;
+}
+
+.tdpq-check {
+  margin-top: 28px;
+}
+
+.tdpq-row input.tdpq-detail {
+  width: 96px;
+}
+
+.tdpq-field .description {
+  max-width: 220px;
+}
+
+.tdpq-money {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.tdpq-money input {
+  width: 96px;
+}
+
+.tdpq-actions {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-top: 16px;
+  padding-top: 12px;
+  border-top: 1px solid #f0f0f1;
+}
+
+/* No box is ever wider than the card it is in, whatever width it asks for, so a narrow screen never scrolls sideways. */
+.tdpq-row > .tdpq-field {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.tdpq-field input,
+.tdpq-field select,
+.tdpq-field textarea {
+  max-width: 100%;
+}
+
+/* Discard changes is only there while the item has changes, and a WordPress button is otherwise shown whatever it is told. */
+.tdpq-item .tdpq-actions [hidden] {
+  display: none;
+}
+
+.tdpq-add {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 16px 0;
+}
+
+/* Colours */
+.tdpq-colours {
+  margin-top: 16px;
+}
+
+.tdpq-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 8px 0 12px;
+}
+
+.tdpq-chip {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid #c3c4c7;
+  border-radius: 999px;
+  background: #f6f7f7;
+}
+
+.tdpq-chip-out {
+  background: #fff;
+  border-style: dashed;
+}
+
+.tdpq-chip-out .tdpq-chip-name {
+  color: #787c82;
+}
+
+.tdpq-chip-swatch,
+.tdpq-custom input[type='color'],
+.tdpq-field input[type='color'] {
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  cursor: pointer;
+}
+
+.tdpq-chip-swatch {
+  margin: 3px 0 3px 4px;
+}
+
+.tdpq-chip-swatch::-webkit-color-swatch-wrapper {
+  padding: 0;
+}
+
+.tdpq-chip-swatch::-webkit-color-swatch,
+.tdpq-chip-swatch::-moz-color-swatch {
+  border: 1px solid rgba(0, 0, 0, 0.25);
+  border-radius: 50%;
+}
+
+.tdpq-chip-name,
+.tdpq-chip-remove {
+  border: 0;
+  background: none;
+  cursor: pointer;
+  font: inherit;
+}
+
+.tdpq-chip-name {
+  padding: 4px 4px 4px 8px;
+}
+
+.tdpq-chip-name em {
+  color: #b32d2e;
+  font-size: 12px;
+}
+
+.tdpq-chip-remove {
+  padding: 4px 10px 4px 4px;
+  color: #787c82;
+  font-size: 16px;
+  line-height: 1;
+}
+
+.tdpq-chip-remove:hover {
+  color: #b32d2e;
+}
+
+.tdpq-add-colour {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.tdpq-quick {
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: 1px solid rgba(0, 0, 0, 0.25);
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+.tdpq-quick:hover {
+  transform: scale(1.15);
+}
+
+.tdpq-custom {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-left: 12px;
+  padding-left: 16px;
+  border-left: 1px solid #dcdcde;
+}
+
+/* Settings */
+.tdpq-rows {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.tdpq-mini-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  max-width: 100%;
+}
+
+/* On a narrow screen a row folds onto more lines, and nothing in it is wider than the card. */
+.tdpq-mini-row .regular-text {
+  max-width: 100%;
+}
+
+.tdpq-status-ok {
+  color: #007017;
+}
+
+.tdpq-status-bad {
+  color: #b32d2e;
+}
+
+/* Lists */
+.tdpq-list {
+  margin-top: 12px;
+  border: 1px solid #c3c4c7;
+  border-radius: 6px;
+  background: #fff;
+}
+
+/* The heading over a run of items that share a group, such as machines the shop has grouped. */
+.tdpq-list-heading {
+  padding: 8px 14px 6px;
+  border-bottom: 1px solid #dcdcde;
+  background: #f6f7f7;
+  color: #50575e;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.tdpq-item + .tdpq-list-heading {
+  border-top: 1px solid #dcdcde;
+}
+
+.tdpq-list-heading:first-child {
+  border-radius: 6px 6px 0 0;
+}
+
+.tdpq-item + .tdpq-item {
+  border-top: 1px solid #dcdcde;
+}
+
+.tdpq-item-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 14px;
+  cursor: pointer;
+}
+
+.tdpq-item-head:hover {
+  background: #f6f7f7;
+}
+
+.tdpq-item-open > .tdpq-item-head {
+  background: #f6f7f7;
+  border-bottom: 1px solid #dcdcde;
+}
+
+.tdpq-grip {
+  color: #a7aaad;
+  font-size: 18px;
+  line-height: 1;
+  cursor: grab;
+}
+
+.tdpq-item-name {
+  min-width: 110px;
+  font-size: 14px;
+}
+
+.tdpq-item-summary {
+  display: flex;
+  flex: 1;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 16px;
+  color: #50575e;
+}
+
+/*
+  On a phone a line has no room for its name, its summary and its buttons side by side: the summary was squeezed
+  to a word a line and a request's date and button were pushed off the screen. The summary takes a line of its own.
+*/
+@media (max-width: 600px) {
+  .tdpq-item-head {
+    flex-wrap: wrap;
+  }
+
+  .tdpq-item-name {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .tdpq-item-summary {
+    flex-basis: 100%;
+    order: 1;
+  }
+}
+
+.tdpq-item-hidden .tdpq-item-name,
+.tdpq-item-hidden .tdpq-item-summary {
+  opacity: 0.55;
+}
+
+.tdpq-item-body {
+  padding: 4px 20px 16px;
+}
+
+.tdpq-dots {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.tdpq-dot {
+  width: 14px;
+  height: 14px;
+  border: 1px solid rgba(0, 0, 0, 0.25);
+  border-radius: 50%;
+  background: var(--dot);
+}
+
+.tdpq-dot-out {
+  border: 2px solid var(--dot);
+  background: transparent;
+  opacity: 0.6;
+}
+
+.tdpq-badge {
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: #f0f0f1;
+  color: #50575e;
+  font-size: 12px;
+}
+
+.tdpq-badge-warn {
+  background: #fcf0d6;
+  color: #7a5200;
+}
+
+.tdpq-move {
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: 0;
+  border-radius: 4px;
+  background: none;
+  color: #50575e;
+  cursor: pointer;
+}
+
+.tdpq-move:hover:not(:disabled) {
+  background: #dcdcde;
+}
+
+.tdpq-move:disabled {
+  opacity: 0.25;
+  cursor: default;
+}
+
+.tdpq-drop-before {
+  box-shadow: inset 0 2px 0 #2271b1;
+}
+
+.tdpq-drop-after {
+  box-shadow: inset 0 -2px 0 #2271b1;
+}
+
+.tdpq-money input[step='0.001'] {
+  width: 84px;
+}
+
+.tdpq-row-checks {
+  flex-direction: column;
+  gap: 8px;
+}
+
+.tdpq-row-checks .tdpq-check {
+  margin-top: 0;
+}
+
+.tdpq-card > .tdpq-field {
+  margin-top: 12px;
+}
+
+.tdpq-field .description {
+  max-width: none;
+}
+
+/* Setup guide */
+.tdpq-setup {
+  margin: 16px 0 4px;
+  padding: 18px 22px;
+  border: 1px solid #c3c4c7;
+  border-left: 4px solid #2271b1;
+  border-radius: 6px;
+  background: #fff;
+}
+
+.tdpq-setup h2 {
+  margin: 0 0 2px;
+  font-size: 16px;
+}
+
+.tdpq-setup-head,
+.tdpq-setup-folded {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.tdpq-setup-folded {
+  padding: 10px 22px;
+}
+
+.tdpq-setup-folded p {
+  margin: 0;
+}
+
+.tdpq-setup-fold {
+  flex: none;
+}
+
+.tdpq-setup-skip {
+  font-weight: 400;
+}
+
+.tdpq-setup-steps {
+  margin: 14px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tdpq-setup-steps li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  padding: 7px 0;
+  color: #646970;
+}
+
+.tdpq-setup-mark {
+  display: grid;
+  flex: none;
+  width: 22px;
+  height: 22px;
+  place-items: center;
+  border: 2px solid #c3c4c7;
+  border-radius: 50%;
+  font-size: 13px;
+  line-height: 1;
+}
+
+.tdpq-setup-done .tdpq-setup-mark {
+  border-color: #007017;
+  background: #007017;
+  color: #fff;
+}
+
+.tdpq-setup-next {
+  color: #1d2327;
+  font-weight: 600;
+}
+
+.tdpq-setup-next .tdpq-setup-mark {
+  border-color: #2271b1;
+}
+
+.tdpq-setup-ready {
+  margin: 14px 0 0;
+  color: #50575e;
+}
+
+.tdpq-code {
+  margin: 8px 0;
+  padding: 10px 12px;
+  border-radius: 4px;
+  background: #f0f0f1;
+  font-size: 13px;
+}
+
+/* Stats */
+.tdpq-stats-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.tdpq-stats-toolbar .button-group .button.active,
+.tdpq-requests-toolbar .button-group .button.active {
+  border-color: #2271b1;
+  background: #f0f6fc;
+  color: #0a4b78;
+  box-shadow: inset 0 0 0 1px #2271b1;
+}
+
+.tdpq-stats-loading {
+  margin: 24px 0;
+  color: #646970;
+}
+
+.tdpq-stats-body {
+  transition: opacity 0.15s;
+}
+
+.tdpq-stats-busy {
+  opacity: 0.55;
+}
+
+.tdpq-stats-cards {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.tdpq-stats-card,
+.tdpq-stats-panel,
+.tdpq-stats-empty {
+  border: 1px solid #c3c4c7;
+  border-radius: 6px;
+  background: #fff;
+}
+
+.tdpq-stats-card {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+  padding: 14px 16px;
+}
+
+.tdpq-stats-card-label {
+  color: #50575e;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.tdpq-stats-card-value {
+  overflow: hidden;
+  color: #1d2327;
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 1.3;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.tdpq-stats-card-note {
+  color: #646970;
+  font-size: 12px;
+}
+
+.tdpq-slicer-stats {
+  margin-top: 20px;
+}
+
+.tdpq-slicer-stats h2 {
+  margin: 0;
+}
+
+.tdpq-slicer-activity-wrap {
+  margin-top: 16px;
+  overflow-x: auto;
+}
+
+.tdpq-slicer-activity {
+  min-width: 560px;
+}
+
+.tdpq-slicer-activity th[scope="row"] {
+  font-weight: 600;
+}
+
+.tdpq-stats-panel {
+  margin-top: 16px;
+  padding: 20px 24px 24px;
+}
+
+.tdpq-stats-panel-head {
+  margin-bottom: 20px;
+}
+
+.tdpq-stats-panel-head h2 {
+  margin: 0;
+  font-size: 15px;
+}
+
+.tdpq-stats-panel-head .description {
+  margin: 4px 0 0;
+}
+
+/* Funnel: four columns that touch, so the bars read as one shape stepping down. */
+.tdpq-stats-funnel {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tdpq-stats-step {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+}
+
+.tdpq-stats-step-label {
+  color: #50575e;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.tdpq-stats-step-count {
+  color: #1d2327;
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 1.4;
+  font-variant-numeric: tabular-nums;
+}
+
+.tdpq-stats-step-track {
+  display: flex;
+  align-items: flex-end;
+  height: 96px;
+  margin: 8px 0;
+  border-bottom: 1px solid #c3c4c7;
+}
+
+.tdpq-stats-step-bar {
+  width: 100%;
+  border-right: 2px solid #fff;
+  background: #c5d9ed;
+}
+
+.tdpq-stats-step:first-child .tdpq-stats-step-bar {
+  border-top-left-radius: 4px;
+}
+
+.tdpq-stats-step:last-child .tdpq-stats-step-bar {
+  border-right: 0;
+  border-top-right-radius: 4px;
+}
+
+.tdpq-stats-step-quoted .tdpq-stats-step-bar {
+  background: #9ec2e6;
+}
+
+.tdpq-stats-step-carted .tdpq-stats-step-bar {
+  background: #72aee6;
+}
+
+.tdpq-stats-step-ordered .tdpq-stats-step-bar {
+  background: #2271b1;
+}
+
+.tdpq-stats-step-rate {
+  color: #646970;
+  font-size: 12px;
+}
+
+.tdpq-stats-step-rate b {
+  color: #1d2327;
+}
+
+/* Chart */
+.tdpq-stats-legend {
+  display: flex;
+  gap: 16px;
+  margin-bottom: 8px;
+  color: #50575e;
+  font-size: 12px;
+}
+
+.tdpq-stats-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.tdpq-stats-key {
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
+}
+
+.tdpq-stats-key-uploads,
+.tdpq-stats-bar-uploads {
+  background: #c5d9ed;
+  fill: #c5d9ed;
+}
+
+.tdpq-stats-key-orders,
+.tdpq-stats-bar-orders {
+  background: #2271b1;
+  fill: #2271b1;
+}
+
+.tdpq-stats-chart {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.tdpq-stats-grid {
+  stroke: #f0f0f1;
+}
+
+.tdpq-stats-axis {
+  stroke: #c3c4c7;
+}
+
+.tdpq-stats-tick {
+  fill: #646970;
+  font-size: 11px;
+}
+
+.tdpq-stats-hit {
+  fill: transparent;
+}
+
+.tdpq-stats-day:hover .tdpq-stats-hit {
+  fill: rgba(0, 0, 0, 0.04);
+}
+
+/* Breakdowns */
+.tdpq-stats-breakdowns {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 32px;
+}
+
+.tdpq-stats-breakdown h3 {
+  margin: 0 0 12px;
+  color: #50575e;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.tdpq-stats-breakdown ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tdpq-stats-breakdown li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 4px 12px;
+  margin: 0 0 12px;
+}
+
+.tdpq-stats-rank-name {
+  overflow: hidden;
+  color: #1d2327;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.tdpq-stats-rank-numbers {
+  color: #646970;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+.tdpq-stats-rank-track {
+  position: relative;
+  grid-column: 1 / -1;
+  height: 6px;
+  border-radius: 3px;
+  background: #f0f0f1;
+}
+
+.tdpq-stats-rank-bar {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  border-radius: 3px;
+  background: #c5d9ed;
+}
+
+.tdpq-stats-rank-bar-orders {
+  background: #2271b1;
+}
+
+/* Recent quotes */
+.tdpq-stats-table {
+  border-color: #dcdcde;
+  box-shadow: none;
+}
+
+.tdpq-stats-table th,
+.tdpq-stats-table td {
+  padding: 10px 12px;
+  vertical-align: middle;
+}
+
+.tdpq-stats-table th {
+  font-weight: 600;
+}
+
+.tdpq-stats-table .tdpq-stats-number {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.tdpq-stats-date {
+  white-space: nowrap;
+}
+
+.tdpq-stats-file {
+  display: block;
+  overflow: hidden;
+  max-width: 220px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.tdpq-stats-each {
+  display: block;
+  color: #646970;
+  font-size: 12px;
+}
+
+/* Shared with the status of a quote request, which uses the same colours. */
+.tdpq-stats-pill,
+.tdpq-pill {
+  display: inline-block;
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: #f0f0f1;
+  color: #50575e;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.tdpq-stats-pill-quoted,
+.tdpq-pill-open,
+.tdpq-pill-quoted {
+  background: #f0f6fc;
+  color: #0a4b78;
+}
+
+.tdpq-stats-pill-carted,
+.tdpq-pill-new {
+  background: #fcf0d6;
+  color: #7a5200;
+}
+
+.tdpq-stats-pill-ordered,
+.tdpq-pill-ordered {
+  background: #edfaef;
+  color: #005c12;
+}
+
+.tdpq-stats-pill-failed {
+  background: #fcf0f1;
+  color: #8a2424;
+}
+
+.tdpq-stats-paging {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 16px;
+  color: #50575e;
+}
+
+.tdpq-stats-paging-total {
+  margin-right: auto;
+}
+
+/* Empty state */
+.tdpq-stats-empty {
+  margin-top: 16px;
+  padding: 48px 24px;
+  text-align: center;
+}
+
+.tdpq-stats-empty h2 {
+  margin: 0 0 8px;
+  font-size: 16px;
+}
+
+.tdpq-stats-empty p {
+  max-width: 520px;
+  margin: 0 auto 8px;
+}
+
+@media (max-width: 960px) {
+  .tdpq-stats-cards {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .tdpq-stats-breakdowns {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+  }
+
+  .tdpq-stats-table {
+    display: block;
+    overflow-x: auto;
+  }
+}
+
+@media (max-width: 600px) {
+  .tdpq-stats-cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .tdpq-stats-panel {
+    padding: 16px;
+  }
+
+  .tdpq-stats-step-label {
+    min-height: 2.6em;
+  }
+}
+
+/* Hosted service plans */
+.tdpq-plans {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+  gap: 12px;
+  margin: 12px 0 16px;
+}
+
+.tdpq-plan {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 16px;
+  border: 1px solid #c3c4c7;
+  border-radius: 6px;
+  background: #fff;
+}
+
+.tdpq-plan-name {
+  font-size: 14px;
+}
+
+.tdpq-plan-price {
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+/* Pushed to the foot of its tile, so the buttons of a row line up whatever is written above them. */
+.tdpq-plan .button {
+  margin-top: auto;
+  text-align: center;
+}
+
+.tdpq-plan > :nth-last-child(2) {
+  margin-bottom: 10px;
+}
+
+.tdpq-waiting .spinner {
+  float: none;
+  margin: 0 8px 0 0;
+  vertical-align: text-bottom;
+}
+
+.tdpq-card details {
+  margin-top: 12px;
+}
+
+.tdpq-card summary {
+  cursor: pointer;
+  color: #2271b1;
+}
+
+/* A checkbox with a line of help beside it */
+.tdpq-check-hint {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 12px;
+}
+
+/* A group of related fields inside an item, such as a material's guide prices */
+.tdpq-group {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-top: 16px;
+}
+
+.tdpq-group .tdpq-row {
+  margin-bottom: 0;
+}
+
+/* A row of tick boxes, such as the materials a machine takes */
+.tdpq-ticks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 20px;
+}
+
+/* The choice between the pricing rule from the level above and one of its own, one choice per line */
+.tdpq-override-choices {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  margin-top: 4px;
+}
+
+.tdpq-override-own {
+  margin-top: 8px;
+}
+
+/* Service tabs */
+.tdpq-service-name {
+  margin: 0 0 4px;
+  font-size: 16px;
+}
+
+.tdpq-availability {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 8px;
+  margin: 12px 0 8px;
+}
+
+.tdpq-availability-option {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 10px 12px;
+  border: 1px solid #c3c4c7;
+  border-radius: 6px;
+  background: #fff;
+  cursor: pointer;
+}
+
+.tdpq-availability-option input {
+  flex: none;
+  margin: 2px 0 0;
+}
+
+.tdpq-availability-option strong,
+.tdpq-availability-option .description {
+  display: block;
+}
+
+.tdpq-availability-chosen {
+  border-color: #2271b1;
+  box-shadow: 0 0 0 1px #2271b1;
+  background: #f0f6fc;
+}
+
+.tdpq-sections {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 16px;
+}
+
+.tdpq-section {
+  padding: 4px 14px;
+  border: 1px solid #c3c4c7;
+  border-radius: 999px;
+  background: #fff;
+  color: #2c3338;
+  font-size: 13px;
+  line-height: 1.5;
+  cursor: pointer;
+}
+
+.tdpq-section:hover {
+  border-color: #2271b1;
+  color: #135e96;
+}
+
+.tdpq-section-active,
+.tdpq-section-active:hover {
+  border-color: #2271b1;
+  background: #2271b1;
+  color: #fff;
+}
+
+/* Quote requests */
+.tdpq-requests-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+.tdpq-requests-empty {
+  margin-top: 12px;
+  padding: 32px 24px;
+  border: 1px solid #c3c4c7;
+  border-radius: 6px;
+  background: #fff;
+  color: #50575e;
+  text-align: center;
+}
+
+/* Saved quotes, listed under the requests. */
+.tdpq-saved-quotes {
+  margin-top: 32px;
+}
+
+.tdpq-saved-quotes h2 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 4px;
+}
+
+.tdpq-saved-quotes .tdpq-badge {
+  font-weight: 400;
+}
+
+.tdpq-saved-quotes .tdpq-list {
+  margin-top: 12px;
+}
+
+/* Each part of a line stays whole, so a long service name moves to the next line and does not break in two. */
+.tdpq-saved-quotes .tdpq-item-summary span {
+  white-space: nowrap;
+}
+
+.tdpq-request-file {
+  overflow: hidden;
+  max-width: 220px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.tdpq-request-date {
+  color: #50575e;
+  white-space: nowrap;
+}
+
+.tdpq-request-facts {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  gap: 6px 20px;
+  margin: 12px 0;
+}
+
+.tdpq-request-facts dt {
+  font-weight: 600;
+}
+
+.tdpq-request-facts dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+  /* Notes keep the line breaks the customer typed. */
+  white-space: pre-wrap;
+}
+
+.tdpq-request-outcome {
+  margin: 12px 0 0;
+  padding-top: 12px;
+  border-top: 1px solid #f0f0f1;
+}
+
+.tdpq-request-answer textarea {
+  max-width: 640px;
+}
+
+.tdpq-requests-create {
+  margin-left: auto;
+}
+
+.tdpq-request-thumb {
+  flex: none;
+  width: 48px;
+  height: 48px;
+}
+
+.tdpq-request-thumb img,
+.tdpq-request-picture {
+  border: 1px solid #dcdcde;
+  border-radius: 4px;
+  background: #fff;
+  object-fit: contain;
+}
+
+.tdpq-request-thumb img {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  height: 100%;
+}
+
+.tdpq-request-detail {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 4px 24px;
+}
+
+.tdpq-request-picture {
+  width: 220px;
+  max-width: 100%;
+  margin-top: 12px;
+}
+
+.tdpq-request-detail .tdpq-request-facts {
+  flex: 1;
+  min-width: 240px;
+}
+
+/* On a phone the name goes on a line of its own, since it is what tells one request from another. */
+@media (max-width: 600px) {
+  .tdpq-request-file {
+    flex-basis: 100%;
+    max-width: none;
+  }
+}
+
+.tdpq-shortcodes {
+  margin: 4px 0 16px;
+}
+
+.tdpq-shortcodes li {
+  margin-bottom: 6px;
+}
+
+/* Support */
+.tdpq-support-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+}
+
+.tdpq-support-details {
+  margin: 10px 0 12px;
+  border-collapse: collapse;
+}
+
+.tdpq-support-details th,
+.tdpq-support-details td {
+  padding: 5px 24px 5px 0;
+  border-bottom: 1px solid #f0f0f1;
+  text-align: left;
+  vertical-align: top;
+}
+
+.tdpq-support-details th {
+  color: #50575e;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.tdpq-support-copied {
+  color: #50575e;
+}
