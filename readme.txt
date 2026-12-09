@@ -5,125 +5,145 @@ Requires at least: 6.5
 Tested up to: 7.1
 Requires PHP: 8.1
 Requires Plugins: woocommerce
-Stable tag: 0.19.3
+Stable tag: 0.19.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Instant 3D printing quotes for WooCommerce. Customers upload a model, see a price worked out from a real slice, and buy it.
+Instant 3D printing quotes in WooCommerce, priced from a slice of each customer's model with your printers, materials and machine rates.
 
 == Description ==
 
-Customers upload a 3D model, see it in a 3D preview, choose a material, colour, quality and strength, and get a price straight away.
-The price is worked out from a real slice of their model, so print time and material use match what you will actually print.
-They add it to the normal WooCommerce cart and pay through your existing checkout.
+CAD Quote Lite adds instant quoting for 3D printed parts to a WooCommerce store, for print bureaus, print farms and manufacturers selling custom parts.
 
-* Upload STL, OBJ and 3MF files.
-* Live 3D preview on the printer bed, in the chosen colour.
-* Size, volume, weight and print time shown to the customer.
-* Materials set up once, with any number of colours underneath, and an in stock switch per colour.
-* Quality levels with their own machine rate, minimum price and optional setup fee.
-* Any number of printers, each with its own size, round or rectangular bed, smallest part, strengths, materials, setup fee, minimum price and extra costs, sorted into groups if you have many.
-* Quantity discounts and a startup cost per order, set shop-wide or per printer.
-* Sell at the price shown, by quote request, or let the customer choose.
-* Prices are always calculated on your server and re-checked in the cart.
-* Orders show the file, the choices made and the estimate, with a download button for the model.
-* Real weight and dimensions are passed to your shipping methods.
-* A stats page showing how many uploads become quotes, carts and orders.
-* Printable job cards for the workshop, one per part ordered.
-* The quote page follows your theme, with options for colours, corners, layout and wording.
+The customer uploads an STL, OBJ or 3MF model and chooses material, colour, quality, strength and quantity.
+The model is sliced with the printer and process profiles you assign, and the price is calculated from the sliced print time and filament weight at your rates.
+Walls, infill, supports and layer height are therefore reflected in the price, which a volume or weight calculator does not account for.
+As with any slicer estimate, actual print time and material use can differ.
+The part then goes through your normal WooCommerce cart, checkout, shipping and payment.
 
-Everything listed here is in this plugin and is free to use.
+Slicing is done by an external service hosted by BX Precision, free for 30 slices a month per site, with paid plans beyond that.
+See "Slicing service and costs" below before installing.
 
-A hosted slicing service works out the print time and material for each model.
-It has a free plan, and you connect to it from the plugin's settings screen: see External services below.
+= Customer quoting =
 
-= Full version =
+* Several models in one quote, each with its own options.
+* 3D preview on the build plate in the chosen colour.
+* Dimensions, volume, weight and print time, showing only the figures you choose.
+* An estimate straight away, replaced by the sliced price when it is ready.
+* Turnaround options such as Standard, Express and Economy, each with a ready-by date and price adjustment.
+* Quotes saved by email at a price held for the days you set.
+* Model checks: parts outside the build volume or under your minimum part dimensions are refused, models drawn in inches can be converted, and open surfaces are flagged.
 
-There is also a full version of CAD Quote, a separate download sold by BX Precision as a paid yearly licence.
-It adds quoting for laser cutting, laser marking and engraving with plates from your own templates, CNC cutting, and CNC machining requests.
+= Printers, materials and pricing =
+
+* Any number of printers, each with its build volume, rectangular or round bed, minimum part dimensions, materials, strengths, fees and running costs.
+* Printer and process profiles from the slicer's presets for Bambu Lab, Prusa, Creality, Anycubic, Elegoo, Qidi, Voron and other brands.
+* Materials priced per kilogram, with any number of colours and stock status per colour.
+* Quality levels with their own process profile, machine hourly rate, setup fee and minimum price.
+* Strength options mapped to infill percentages.
+* Quantity discounts, a startup cost per order and price rounding, shop-wide or per printer.
+* Automatic orientation: parts are laid the way up that needs the least support before slicing.
+
+= WooCommerce and workshop =
+
+* Sell at the quoted price, by quote request only, or let the customer choose.
+* Prices are calculated on your server and recalculated whenever the cart is totalled.
+* Filament weight and part dimensions are passed to your shipping methods.
+* Order lines carry the file, the options chosen and the slicer estimate, with a download link for the model.
+* Printable job cards, one per order line.
+* Quote requests and saved quotes in one list, with a payment link sent to the customer once a request is priced.
+* Stats on uploads, quotes, carts and orders, with CSV export.
+* The quote form is a block and a shortcode, follows your theme and has options for colours, corners, layout and wording.
+
+= Slicing service and costs =
+
+The plugin is free, and nothing in it is locked or time limited.
+Pricing a print needs a slicing service, which the plugin connects to only when you choose to on its settings screen.
+
+* The hosted service's free plan covers 30 slices a month for one site, on its own domain over HTTPS and reachable from the internet.
+* A slice is one model sliced with one combination of quality, material and infill. Colour and quantity changes do not slice again, results are reused, and failed slices are not counted.
+* When the month's slices are used, the form stops giving 3D printing prices until the next month unless you take a paid plan. Plan prices are shown in the plugin before you choose.
+* The plugin can also connect to a compatible slicing service you run yourself, which has no hosted allowance. The slicing software is not included.
+
+The full version of CAD Quote is a separate plugin sold by BX Precision under a yearly licence.
+It adds laser cutting, laser marking and engraving with plate templates, CNC cutting and CNC machining requests, and keeps this edition's settings and orders.
 See https://www.bxprecision.com.au/cad-quote.
 
 == External services ==
 
-This plugin needs a slicing service to price a 3D print, and connects to one only after you choose it on the plugin's settings screen.
-Until then it contacts no outside server.
-
-The hosted service is run by the plugin's authors, BX Precision, at https://quote-api.bxprecision.com.au.
+The hosted slicing service is run by the plugin's authors, BX Precision, at https://quote-api.bxprecision.com.au.
 Its terms are at https://www.bxprecision.com.au/cad-quote-terms and its privacy policy at https://www.bxprecision.com.au/cad-quote-privacy.
-It slices each uploaded model with Bambu Studio and returns the print time and material use, which the plugin turns into a price with your rates.
+It slices each model with Bambu Studio and returns print time, filament weight and orientation, which the plugin prices at your rates.
+The plugin contacts it only after you connect or press "Show the plans".
 
 What is sent, and when:
 
-* When you press "Show the plans": a request for the list of plans.
-* When you open the plugin's settings screen once connected: a request for your plan, your usage this month and the list of printers and print settings. These carry your site's API key and nothing about your customers.
-* When you connect: your site's address, and a one-off code. To give each site one free allowance, the service confirms the address by reading the hash of that code back from your site, at a public address the plugin adds for this purpose (`/wp-json/tdpq/v1/hosted/proof`). That address shows the hash and nothing else.
-* When a customer asks for a price: the model file they uploaded and the print settings chosen (printer, material preset, quality preset, infill). No name, email address, IP address or order detail is sent.
-* When you choose a paid plan or open billing: you are sent to a checkout or billing page run by Stripe (https://stripe.com), who take the payment. Stripe's terms are at https://stripe.com/legal and its privacy policy at https://stripe.com/privacy.
-
-The free plan allows 30 quotes a month.
-Paid plans raise that allowance, and their prices are shown on the settings screen before you choose one.
+* "Show the plans": a request for the list of plans.
+* Opening the settings screen once connected: a request for your plan, this month's usage and the available printer and process profiles, with your site's API key and nothing about your customers.
+* Connecting: your site's address and a one-off code. The service confirms the address by reading the code's hash from a public address the plugin adds (`/wp-json/tdpq/v1/hosted/proof`), which shows only that hash.
+* A customer quoting: the model file, under a generic name, and the profiles, infill and orientation setting chosen. No name, email address, IP address or order detail is sent. The model is deleted from the slicing machine when its slice finishes.
+* Choosing a paid plan or opening billing: you are sent to checkout and billing pages run by Stripe (https://stripe.com), which takes the payment. Stripe's terms are at https://stripe.com/legal and its privacy policy at https://stripe.com/privacy.
 
 == Installation ==
 
 1. Install and activate WooCommerce.
 2. Install and activate CAD Quote Lite.
-3. Open CAD Quote in the admin menu. The setup guide walks through the remaining steps:
-   connect the slicing service, choose your printer, add materials and quality levels, and create the quote page.
+3. Open CAD Quote in the admin menu and follow the setup guide: connect the slicing service, choose your printer, add materials and quality levels, and create the quote page.
 
-The quote form can go anywhere on your site, and more than once.
-In the block editor, add the "CAD Quote" block to a page, a post, a widget area or a template.
-Anywhere else, including page builders and the classic editor, use the shortcode [cad_quote].
-The form fits the space it is given, from a full-width page down to a sidebar.
+The form can also be added with the "CAD Quote" block or the [cad_quote] shortcode, in pages, posts, widget areas, templates and page builders.
 
 == Frequently Asked Questions ==
 
-= Which printers are supported? =
-
-Any printer the slicing service has a profile for.
-That includes Bambu Lab, Prusa, Creality, Anycubic, Elegoo, Qidi, Voron and others.
-
 = Do I have to pay for anything? =
 
-No.
-The plugin is free, and the hosted slicing service has a free plan of 30 quotes a month.
-Paid plans are there if you need more.
+Not for the plugin.
+The hosted slicing service is free for 30 slices a month per site, and a paid plan, billed through Stripe, is needed beyond that.
+The full version is a separate purchase and is not needed for 3D printing.
 
 = Can customers change the price in their browser? =
 
 No.
-The cart stores only what the customer chose.
-The price is worked out again on your server every time the cart is totalled.
+The cart keeps only the options chosen, and the price is recalculated on your server every time the cart is totalled.
 
 = Does the stats page track my visitors? =
 
-It records what was uploaded, quoted and ordered.
-It sets no cookies, stores no IP addresses and sends nothing to any other service.
+It records uploads, quotes and orders in your own database, sets no cookies and stores no IP addresses.
+Separately, the public upload and quote endpoints are rate limited with a salted hash of the visitor's IP address, kept for a short time.
 
-= My site runs on nginx. Are uploaded models private? =
+= Are uploaded models private, including on nginx? =
 
-Uploaded files are stored under long random names in their own folder.
-Apache blocks that folder automatically.
-nginx needs one rule added, and the settings screen tells you if yours is missing and what to add.
+Models are stored under random names in their own folder, which the plugin blocks on Apache.
+nginx needs one rule, and the settings screen shows it if it is missing.
+Uploads that are not ordered are deleted after 30 days by default, and ordered models are kept with the order.
 
 = What happens to my data if I delete the plugin? =
 
-Nothing is removed unless you tick "Delete all data when the plugin is deleted" in settings first.
+Nothing is removed unless you tick "Delete all data when the plugin is deleted" first, in which case its tables, settings and stored models are removed.
 
 = What if I move to the full version? =
 
 It uses the same settings, catalogue and orders.
 Install and activate it, and this edition stands aside.
 
+== Screenshots ==
+
+1. The quote form: 3D preview, slicer figures, options, turnaround and price.
+2. A printer: slicer profile, build volume, minimum part dimensions and fees.
+3. Materials, priced per kilogram, with their colours.
+4. Stats: uploads, conversion and quoted value.
+5. A job card for the workshop.
+
 == Source code ==
 
 The scripts and styles in `assets/build` are minified.
-Their readable source is in `assets/src` inside this plugin, and `package.json` names the tools that build them.
-To build them again, run `npm install` and then `npm run build` in the plugin's folder.
+Their source is in `assets/src`, and `package.json` names the build tools: run `npm install` and then `npm run build` in the plugin's folder.
 
-3D previews are drawn with three.js, under the MIT licence.
-Its notice is in THIRD-PARTY-NOTICES.txt.
+3D previews use three.js, under the MIT licence, with its notice in THIRD-PARTY-NOTICES.txt.
 
 == Changelog ==
+
+= 0.19.4 =
+* Minor updates.
 
 = 0.19.3 =
 * Bug fixes.
@@ -151,51 +171,4 @@ Its notice is in THIRD-PARTY-NOTICES.txt.
 * A new part starts with the choices of the one before, and one click applies the same choices to every part.
 * A part that needs checking before it is ordered, such as a very small model that may be in inches, is flagged in the list.
 
-= 0.14.0 =
-* 3D printing shows an estimated price straight away, marked with a ~, and swaps in the exact price as soon as it is worked out. Add to cart waits for the exact price.
-* Trying different options no longer works out a new price for every one: the exact price is worked out once the customer has settled on their choices.
-* Detailed models are priced a little faster.
-
-= 0.13.0 =
-* Email me this quote: a customer can save a quote, get it by email and come back to it at a price held for the days you set, with one reminder before it lapses. Saved quotes are listed on the Requests tab.
-* On a phone the price and Add to cart stay in reach in a bar at the bottom of the screen.
-* Many smaller fixes.
-
-= 0.12.0 =
-* Turnaround options: offer choices such as Standard, Express and Economy, each with a ready-by date and a price change.
-* Models drawn in inches can be converted on the form, and models with gaps in their surface are flagged.
-* Customers are told when a cart line is removed or its price has changed.
-* Settings outside their limits are refused with a reason, and unsaved changes are always shown with Save and Discard.
-* Many smaller fixes to the quote form, cart and admin screens.
-
-= 0.11.2 =
-* A new menu icon.
-
-= 0.11.1 =
-* A Support tab: documentation, email support, and your site's details ready to send.
-
-= 0.11.0 =
-* Bug fixes.
-
-= 0.10.4 =
-* With quote requests only, customers are no longer shown a price and cannot add a print to the cart.
-
-= 0.10.3 =
-* The setup checklist can be hidden.
-
-= 0.10.2 =
-* Bug fixes.
-
-= 0.10.1 =
-* Bug fixes.
-
-= 0.10.0 =
-* Smallest part size, strength options per printer, and round beds.
-* Group printers under headings.
-* Quick links to documentation and support on the Plugins screen.
-
-= 0.9.1 =
-* A tidier tab bar.
-
-= 0.9.0 =
-* First release of the free edition: instant quotes for 3D printing.
+Earlier versions are in changelog.txt.

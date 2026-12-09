@@ -1,0 +1,52 @@
+=== CAD Quote Lite: changelog of earlier versions ===
+
+Recent versions are in readme.txt.
+
+= 0.14.0 =
+* 3D printing shows an estimated price straight away, marked with a ~, and swaps in the exact price as soon as it is worked out. Add to cart waits for the exact price.
+* Trying different options no longer works out a new price for every one: the exact price is worked out once the customer has settled on their choices.
+* Detailed models are priced a little faster.
+
+= 0.13.0 =
+* Email me this quote: a customer can save a quote, get it by email and come back to it at a price held for the days you set, with one reminder before it lapses. Saved quotes are listed on the Requests tab.
+* On a phone the price and Add to cart stay in reach in a bar at the bottom of the screen.
+* Many smaller fixes.
+
+= 0.12.0 =
+* Turnaround options: offer choices such as Standard, Express and Economy, each with a ready-by date and a price change.
+* Models drawn in inches can be converted on the form, and models with gaps in their surface are flagged.
+* Customers are told when a cart line is removed or its price has changed.
+* Settings outside their limits are refused with a reason, and unsaved changes are always shown with Save and Discard.
+* Many smaller fixes to the quote form, cart and admin screens.
+
+= 0.11.2 =
+* A new menu icon.
+
+= 0.11.1 =
+* A Support tab: documentation, email support, and your site's details ready to send.
+
+= 0.11.0 =
+* Bug fixes.
+
+= 0.10.4 =
+* With quote requests only, customers are no longer shown a price and cannot add a print to the cart.
+
+= 0.10.3 =
+* The setup checklist can be hidden.
+
+= 0.10.2 =
+* Bug fixes.
+
+= 0.10.1 =
+* Bug fixes.
+
+= 0.10.0 =
+* Smallest part size, strength options per printer, and round beds.
+* Group printers under headings.
+* Quick links to documentation and support on the Plugins screen.
+
+= 0.9.1 =
+* A tidier tab bar.
+
+= 0.9.0 =
+* First release of the free edition: instant quotes for 3D printing.
