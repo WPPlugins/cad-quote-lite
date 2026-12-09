@@ -1,11 +1,11 @@
-=== CAD Quote Lite: 3D Printing Quotes for WooCommerce ===
+=== CAD Quote Lite: 3D Printing Price Calculator and Quotes for WooCommerce ===
 Contributors: bxprecision
-Tags: 3d printing, instant quote, woocommerce, stl, quote calculator
+Tags: 3d printing, 3d print quote, woocommerce, stl, price calculator
 Requires at least: 6.5
 Tested up to: 7.1
 Requires PHP: 8.1
 Requires Plugins: woocommerce
-Stable tag: 0.19.4
+Stable tag: 0.19.5
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -14,6 +14,8 @@ Instant 3D printing quotes in WooCommerce, priced from a slice of each customer'
 == Description ==
 
 CAD Quote Lite adds instant quoting for 3D printed parts to a WooCommerce store, for print bureaus, print farms and manufacturers selling custom parts.
+
+Demo: https://order.bxprecision.com.au
 
 The customer uploads an STL, OBJ or 3MF model and chooses material, colour, quality, strength and quantity.
 The model is sliced with the printer and process profiles you assign, and the price is calculated from the sliced print time and filament weight at your rates.
@@ -65,8 +67,15 @@ Pricing a print needs a slicing service, which the plugin connects to only when 
 * When the month's slices are used, the form stops giving 3D printing prices until the next month unless you take a paid plan. Plan prices are shown in the plugin before you choose.
 * The plugin can also connect to a compatible slicing service you run yourself, which has no hosted allowance. The slicing software is not included.
 
-The full version of CAD Quote is a separate plugin sold by BX Precision under a yearly licence.
-It adds laser cutting, laser marking and engraving with plate templates, CNC cutting and CNC machining requests, and keeps this edition's settings and orders.
+= Full version =
+
+A separate paid plugin, licensed yearly, that keeps this edition's settings and orders and adds:
+
+* Laser cutting
+* Laser marking and engraving, with plate templates
+* CNC cutting on plasma, waterjet, oxy-fuel and router tables
+* CNC machining requests
+
 See https://www.bxprecision.com.au/cad-quote.
 
 == External services ==
@@ -141,6 +150,9 @@ Their source is in `assets/src`, and `package.json` names the build tools: run `
 3D previews use three.js, under the MIT licence, with its notice in THIRD-PARTY-NOTICES.txt.
 
 == Changelog ==
+
+= 0.19.5 =
+* Minor updates.
 
 = 0.19.4 =
 * Minor updates.

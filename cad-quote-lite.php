@@ -1,8 +1,8 @@
 <?php
 /**
- * Plugin Name:       CAD Quote Lite: 3D Printing Quotes for WooCommerce
+ * Plugin Name:       CAD Quote Lite: 3D Printing Price Calculator and Quotes for WooCommerce
  * Description:       Instant quotes for 3D printing, sold through WooCommerce. Customers upload a model, see a price worked out from a real slice, and buy it.
- * Version:           0.19.4
+ * Version:           0.19.5
  * Requires at least: 6.5
  * Requires PHP:      8.1
  * Requires Plugins:  woocommerce
@@ -24,7 +24,7 @@ if (defined('TDPQ_VERSION') || in_array('cad-quote/cad-quote.php', (array) get_o
     return;
 }
 
-const TDPQ_VERSION = '0.19.4';
+const TDPQ_VERSION = '0.19.5';
 const TDPQ_FILE = __FILE__;
 
 require_once __DIR__ . '/vendor/autoload.php';
